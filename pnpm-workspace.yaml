@@ -27,9 +27,11 @@ skills:
 # eas-cli 27.2.0 pins exact versions with high advisories: joi 17.11.0, node-forge 1.4.0, nanoid
 # 3.3.8, minimatch 5.1.2 (through filelist) and tar 7.5.19. Each override lifts its major to the
 # first patch release that fixes them. Drop each once eas-cli ships the fixed version itself.
+# tar's advisories are fixed only in 8.x, a new API. eas build's create and list calls still work
+# on it; eas upload and eas new, which this repo does not run, do not.
 overrides:
   joi@^17: ^17.13.9
   node-forge@^1: ^1.4.2
   nanoid@^3: ^3.3.20
   minimatch@^5: ^5.1.9
-  tar@^7: ^7.5.22
+  tar@^7: ^8.1.0
