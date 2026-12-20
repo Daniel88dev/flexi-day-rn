@@ -10,6 +10,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
     open-pull-requests-limit: 10
     # Matches minimumReleaseAge in pnpm-workspace.yaml, so a routine bump never proposes a version
     # the install would reject as too new.
@@ -74,6 +75,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
     open-pull-requests-limit: 5
     groups:
       # init and analyze must move together, or the action aborts on two versions of itself.
