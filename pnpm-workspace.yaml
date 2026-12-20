@@ -35,3 +35,11 @@ overrides:
   nanoid@^3: ^3.3.20
   minimatch@^5: ^5.1.9
   tar@^7: ^8.1.0
+  # GHSA-37g9-w4hg-h9qr. eas-cli 28.5.0 pins ws 8.21.1; react-native and metro reach 7.x by range.
+  # Drop both once eas-cli pins ws 8.23 or later and the lockfile has no 7.x below 7.5.14.
+  ws@^7: ^7.5.14
+  ws@^8: ^8.23.0
+  # react-native-worklets peers on it unversioned, so the lockfile kept the version it first
+  # resolved (0.86.3, from SDK 57) instead of the one react-native's CLI plugin peers on. Keep it
+  # while worklets declares that peer as "*".
+  "@react-native/metro-config": $react-native
