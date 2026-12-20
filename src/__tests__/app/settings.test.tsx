@@ -180,7 +180,7 @@ describe("Settings", () => {
     await renderLoaded();
 
     expect(await screen.findByTestId("settings-birthday-notice")).toHaveTextContent(
-      /None of your groups is on a paid plan/
+      /Birthday sharing isn't available in any of your groups yet/
     );
     expect(screen.getByTestId("settings-birthday")).toHaveTextContent(/14 March/);
   });
@@ -298,8 +298,8 @@ describe("Settings", () => {
 
     const urls = (WebBrowser.openBrowserAsync as jest.Mock).mock.calls.map(([url]) => url);
     expect(urls).toEqual([
-      expect.stringMatching(/\/privacy\/$/),
-      expect.stringMatching(/\/terms\/$/),
+      expect.stringMatching(/\/privacy\/\?app=ios$/),
+      expect.stringMatching(/\/terms\/\?app=ios$/),
     ]);
   });
 

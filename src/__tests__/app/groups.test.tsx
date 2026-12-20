@@ -252,7 +252,7 @@ describe("Groups route", () => {
     await fireEvent.press(screen.getByTestId("groups-empty-create-on-web"));
 
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
-      expect.stringMatching(/\/groups\/$/),
+      expect.stringMatching(/\/groups\/\?app=ios$/),
       expect.anything()
     );
   });

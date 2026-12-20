@@ -258,7 +258,7 @@ describe("Delete account", () => {
     await act(async () => fireEvent.press(await screen.findByTestId("delete-account-open-web")));
 
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
-      "https://web.test/settings/?delete-account",
+      "https://web.test/settings/?delete-account&app=ios",
       expect.anything()
     );
     expect(screen.queryByTestId("delete-account-password")).toBeNull();

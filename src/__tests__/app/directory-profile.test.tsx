@@ -297,7 +297,7 @@ describe("Directory profile route", () => {
 
     expect(
       await screen.findByText(
-        "Acme s.r.o.'s plan no longer includes the directory. On the web you can still clear your details."
+        "The directory at Acme s.r.o. is read-only now. On the web you can still clear your details."
       )
     ).toBeOnTheScreen();
     expect(screen.getByTestId("directory-lapsed")).toBeOnTheScreen();

@@ -187,7 +187,7 @@ describe("BirthdaySettings", () => {
     expect(pull).toHaveBeenCalledWith("after-write");
   });
 
-  it("turns sharing on from the switch while a group is on a paid plan", async () => {
+  it("turns sharing on from the switch while a group can share", async () => {
     server({
       birthday: { month: 3, day: 14, year: null, shared: false },
       canShare: true,
@@ -216,7 +216,7 @@ describe("BirthdaySettings", () => {
     expect(share).toHaveProp("value", true);
     expect(share).toHaveProp("disabled", false);
     expect(screen.getByTestId("settings-birthday-who")).toHaveTextContent(
-      /no longer on Pro or Enterprise/
+      /Birthday sharing is no longer available in your groups/
     );
     expect(screen.getByTestId("settings-birthday-audience-groups")).toHaveTextContent(/Design/);
 
@@ -237,7 +237,7 @@ describe("BirthdaySettings", () => {
     await renderCard();
 
     expect(screen.getByTestId("settings-birthday-notice")).toHaveTextContent(
-      /None of your groups is on a paid plan/
+      /Birthday sharing isn't available in any of your groups yet/
     );
     expect(screen.queryByTestId("settings-birthday-share")).toBeNull();
   });
@@ -257,7 +257,7 @@ describe("BirthdaySettings", () => {
 
     await waitFor(() =>
       expect(screen.getByTestId("settings-birthday-who")).toHaveTextContent(
-        /turning it back on needs a group on a paid plan/
+        /you can't turn it back on for now/
       )
     );
   });

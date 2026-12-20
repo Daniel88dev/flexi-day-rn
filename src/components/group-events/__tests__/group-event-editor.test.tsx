@@ -199,7 +199,9 @@ describe("GroupEventEditor", () => {
     await fireEvent.press(screen.getByTestId("group-event-editor-save"));
 
     expect(
-      await screen.findByText("This group isn't on a paid plan, so it can't take new group events.")
+      await screen.findByText(
+        "Group events aren't available in this group, so new ones can't be added."
+      )
     ).toBeOnTheScreen();
     expect(onClose).not.toHaveBeenCalled();
   });

@@ -161,6 +161,25 @@ describe("createApiFetch", () => {
 describe("serverFailure", () => {
   const answer = (body: unknown) => ({ status: 409, json: async () => body });
 
+  it("words a 402 in the app's own plan-free sentence and keeps its context", async () => {
+    const failure = await serverFailure({
+      status: 402,
+      json: async () => ({
+        errors: [
+          {
+            message: "Attachments require a paid plan",
+            context: { reason: "PLAN_LIMIT", code: "ATTACHMENTS_PLAN_REQUIRED" },
+          },
+        ],
+      }),
+    });
+
+    expect(failure).toEqual({
+      message: "This isn't available in your organization.",
+      context: { reason: "PLAN_LIMIT", code: "ATTACHMENTS_PLAN_REQUIRED" },
+    });
+  });
+
   it("returns the first error's message and the context the server made public", async () => {
     const failure = await serverFailure(
       answer({
