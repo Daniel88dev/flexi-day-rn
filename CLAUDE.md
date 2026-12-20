@@ -302,8 +302,8 @@ PR only.
 entry needs a comment saying what the script does and why the package fails without it, plus a
 call-out in the PR. `minimumReleaseAgeExclude` and `trustPolicyExclude` entries are exact-version
 (`pkg@1.2.3`), and each GHSA waiver in `.github/dependency-review-config.yml` names its reason and
-Fenro task. An Expo patch younger than the age gate is skipped, not excluded; see "Expo patches and
-the age gate" in [`docs/ci-and-dependabot.md`](docs/ci-and-dependabot.md). Policy: T-561.
+Fenro task. An Expo release younger than the age gate is skipped, not excluded; see "Expo releases
+and the age gate" in [`docs/ci-and-dependabot.md`](docs/ci-and-dependabot.md). Policy: T-561.
 
 ## Merging pull requests
 

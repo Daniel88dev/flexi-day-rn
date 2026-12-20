@@ -3,8 +3,9 @@ version: 2
 updates:
   # The npm ecosystem also covers pnpm and reads pnpm-lock.yaml. Expo pins the versions of the
   # packages it ships with the SDK, and Dependabot cannot run `pnpm expo install --fix`. So Expo
-  # moves by patch only, in one group, and whoever handles that PR runs `pnpm expo install --fix`
-  # on its branch (see README). SDK upgrades are by hand.
+  # moves by minor and patch within its SDK, in one group, and whoever handles that PR runs
+  # `pnpm expo install --fix` on its branch (see docs/ci-and-dependabot.md). SDK upgrades are by
+  # hand.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -23,6 +24,7 @@ updates:
           - jest-expo
           - babel-preset-expo
         update-types:
+          - minor
           - patch
       minor-and-patch:
         update-types:
@@ -30,15 +32,15 @@ updates:
           - patch
     ignore:
       - dependency-name: expo
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: expo-*
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "@expo/*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: jest-expo
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: babel-preset-expo
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major"]
       # Exact SDK pins: only `pnpm expo install --fix` moves these.
       - dependency-name: react
       - dependency-name: react-dom
