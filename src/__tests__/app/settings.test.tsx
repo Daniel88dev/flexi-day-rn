@@ -298,8 +298,8 @@ describe("Settings", () => {
 
     const urls = (WebBrowser.openBrowserAsync as jest.Mock).mock.calls.map(([url]) => url);
     expect(urls).toEqual([
-      expect.stringMatching(/\/privacy\/$/),
-      expect.stringMatching(/\/terms\/$/),
+      expect.stringMatching(/\/privacy\/\?app=ios$/),
+      expect.stringMatching(/\/terms\/\?app=ios$/),
     ]);
   });
 

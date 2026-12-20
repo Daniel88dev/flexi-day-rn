@@ -1,6 +1,6 @@
 import * as WebBrowser from "expo-web-browser";
 
-import { openWebPage, WEB_PATHS, webJoinPath } from "@/lib/web";
+import { openWebPage, WEB_PATHS, webJoinPath, webPageUrl } from "@/lib/web";
 
 jest.mock("@/lib/api", () => ({ WEB_URL: "https://web.test" }));
 
@@ -20,7 +20,7 @@ describe("openWebPage", () => {
   it("opens the path on the web app in a sheet the person can swipe away", async () => {
     await openWebPage("/sign-up/");
 
-    expect(openBrowserAsync).toHaveBeenCalledWith("https://web.test/sign-up/", {
+    expect(openBrowserAsync).toHaveBeenCalledWith("https://web.test/sign-up/?app=ios", {
       presentationStyle: "pageSheet",
     });
   });
@@ -30,6 +30,19 @@ describe("openWebPage", () => {
     openBrowserAsync.mockRejectedValue(new Error("Another browser is already open."));
 
     await expect(openWebPage("/sign-up/")).resolves.toBeUndefined();
+  });
+});
+
+describe("webPageUrl", () => {
+  it("returns the page in app mode", () => {
+    expect(webPageUrl(WEB_PATHS.groups)).toBe("https://web.test/groups/?app=ios");
+  });
+
+  it("keeps a query the path already carries", () => {
+    expect(webPageUrl(WEB_PATHS.deleteAccount)).toBe(
+      "https://web.test/settings/?delete-account&app=ios"
+    );
+    expect(webPageUrl(webJoinPath("abc"))).toBe("https://web.test/join/?token=abc&app=ios");
   });
 });
 
