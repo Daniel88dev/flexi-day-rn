@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Toaster } from "sonner-native";
 
 import { PrivacyCover } from "@/components/privacy-cover";
+import { AppTheme } from "@/components/shell/app-theme";
 import { TranslationProvider } from "@/i18n/use-translation";
 import { loadDeviceId } from "@/lib/session/device-id";
 import { rootRoute } from "@/lib/session/root-route";
@@ -47,17 +48,19 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <RootRouteProvider route={route}>
         <TranslationProvider>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="clock" options={FORM_SHEET} />
-            <Stack.Screen name="groups/join" options={FORM_SHEET} />
-            <Stack.Screen name="join" options={{ presentation: "modal" }} />
-            <Stack.Screen name="requests/new" options={{ presentation: "modal" }} />
-            <Stack.Screen name="settings/two-factor" options={{ presentation: "modal" }} />
-            <Stack.Screen name="settings/delete-account" options={{ presentation: "modal" }} />
-            <Stack.Screen name="notifications-intro" options={FORM_SHEET} />
-            <Stack.Screen name="my-attendance/entry" options={{ presentation: "modal" }} />
-            <Stack.Screen name="my-attendance/session/[id]" options={{ presentation: "modal" }} />
-          </Stack>
+          <AppTheme>
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="clock" options={FORM_SHEET} />
+              <Stack.Screen name="groups/join" options={FORM_SHEET} />
+              <Stack.Screen name="join" options={{ presentation: "modal" }} />
+              <Stack.Screen name="requests/new" options={{ presentation: "modal" }} />
+              <Stack.Screen name="settings/two-factor" options={{ presentation: "modal" }} />
+              <Stack.Screen name="settings/delete-account" options={{ presentation: "modal" }} />
+              <Stack.Screen name="notifications-intro" options={FORM_SHEET} />
+              <Stack.Screen name="my-attendance/entry" options={{ presentation: "modal" }} />
+              <Stack.Screen name="my-attendance/session/[id]" options={{ presentation: "modal" }} />
+            </Stack>
+          </AppTheme>
           <StatusBar style="auto" />
         </TranslationProvider>
       </RootRouteProvider>
