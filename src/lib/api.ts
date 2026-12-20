@@ -1,5 +1,7 @@
 import Constants from "expo-constants";
 
+import { deviceLocale, dictionaries } from "@/i18n";
+
 const API_PORT = 8080;
 
 const WEB_SITE_URL = "https://flexi-day.com";
@@ -70,12 +72,26 @@ function contextOf(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
+const PAYMENT_REQUIRED = 402;
+
 /**
  * The backend answers a failure as `{ errors: [{ message, context }] }`; the first one is the one.
  * A body its validator refused never reaches that middleware and says
  * `{ error, details: [{ message }] }`.
+ *
+ * A 402's own message names the plan it needs, which App Review rejects in an app that sells
+ * nothing (3.1.1(a)), so the app's own plan-free sentence stands in for it wherever a screen
+ * falls back to the server's words.
  */
 export async function serverFailure(response: ApiResponse): Promise<ServerFailure> {
+  if (response.status === PAYMENT_REQUIRED) {
+    const { context } = await readServerFailure(response);
+    return { message: dictionaries[deviceLocale()].common.notAvailable, context };
+  }
+  return readServerFailure(response);
+}
+
+async function readServerFailure(response: ApiResponse): Promise<ServerFailure> {
   try {
     const body = (await response.json()) as {
       errors?: { message?: unknown; context?: unknown }[];

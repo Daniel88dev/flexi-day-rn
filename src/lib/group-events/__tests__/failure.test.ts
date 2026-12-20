@@ -10,7 +10,7 @@ describe("groupEventFailure", () => {
       code: "GROUP_EVENTS_PLAN_REQUIRED",
     });
     expect(groupEventFailure(refused, en)).toBe(
-      "This group isn't on a paid plan, so it can't take new group events."
+      "Group events aren't available in this group, so new ones can't be added."
     );
   });
 

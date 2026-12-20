@@ -242,7 +242,8 @@ throws `ApiError` with the server's message.
   again on reconnect, which needs `refetchOnReconnect: true` set by hand under that mode.
 - A failed write goes to `useWriteFailure()`, never to a screen's own toast. A refusal, meaning a
   402, 403 or 409, shows the server's message, reloads the screen's queries and starts a sync
-  pull. Any other 4xx shows the server's message. Neither offers Retry, because the same tap
+  pull. Any other 4xx shows the server's message. A 402's own message names a plan, which App
+  Review rejects (3.1.1(a)), so `serverFailure` swaps it for the app's `common.notAvailable`. Neither offers Retry, because the same tap
   fails the same way; a 5xx or no answer at all does. It takes a Local store `WriteOutcome` as
   well as a thrown error. Six sheets, the Join screen, the birthday share switch, the group event
   editor and the directory profile's Show are exceptions, because the failure belongs where the person is looking. The Clock sheet sorts its writes' failures with

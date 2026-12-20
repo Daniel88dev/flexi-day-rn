@@ -88,7 +88,7 @@ export function DirectoryNote({ testID, message }: { testID: string; message: st
   );
 }
 
-/** Shown only while the organization's plan has lapsed; owners and org admins get a second line. */
+/** Shown only while the organization's plan has lapsed. */
 export function LapsedBanner({
   organization,
 }: {
@@ -97,19 +97,13 @@ export function LapsedBanner({
   const { t } = useTranslation();
   if (!organization || !directoryLapsed(organization)) return null;
   const message = t.directory.lapsed(organization.name);
-  const adminLine = organization.role !== "MEMBER" ? t.directory.lapsedAdmin : null;
   return (
     <View
       testID="directory-lapsed"
       className="mb-3 flex-row gap-3 rounded-[16px] bg-warm-soft px-4 py-3"
     >
       <Icon icon={WarningCircleIcon} tone="warm" size={20} />
-      <View className="flex-1 gap-1">
-        <Text className="text-[14px] leading-5 text-foreground">{message}</Text>
-        {adminLine ? (
-          <Text className="text-[14px] leading-5 text-foreground">{adminLine}</Text>
-        ) : null}
-      </View>
+      <Text className="flex-1 text-[14px] leading-5 text-foreground">{message}</Text>
     </View>
   );
 }

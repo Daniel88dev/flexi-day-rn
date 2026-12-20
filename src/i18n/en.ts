@@ -506,9 +506,9 @@ export const en = {
       shown: "Shown",
       notShown: "Not shown",
       noPaidGroup:
-        "None of your groups is on a paid plan, so there is nowhere to share your birthday yet. You still see it on your own calendar.",
+        "Birthday sharing isn't available in any of your groups yet. You still see your birthday on your own calendar.",
       lapsed:
-        "Your groups are no longer on Pro or Enterprise. You can stop sharing, but turning it back on needs a group on a paid plan.",
+        "Birthday sharing is no longer available in your groups. You can stop sharing, but you can't turn it back on for now.",
       cancel: "Cancel",
       save: "Save",
       dateField: "Birthday date",
@@ -735,7 +735,8 @@ export const en = {
     fullHint: "Delete one to attach another.",
     slotsUsed: (used: number, max: number) => `${used} of ${max}`,
     visibilityNotice: "Approvers and managers of the group can see attached files.",
-    paidPlanOnly: "Attachments need a paid plan. Files already attached stay available.",
+    paidPlanOnly:
+      "Attachments aren't available in this group. Files already attached stay available.",
     sourceTitle: "Attach a file",
     takePhoto: "Take photo",
     choosePhoto: "Choose photo",
@@ -816,7 +817,7 @@ export const en = {
       `Some days in that range are already booked: ${days}. Please pick different dates.`,
     conflictGeneric: "Some days in that range are already booked. Please pick different dates.",
     createFailed: "Could not create the request.",
-    readOnlyGroup: "This group is read-only on your current plan.",
+    readOnlyGroup: "This group is read-only for now.",
     memberLimitReached: (max: number) => `This group is at its ${max}-member limit.`,
     submitted: "Request sent",
     uploadingFiles: "Uploading files. This closes once they have been checked.",
@@ -1240,7 +1241,7 @@ export const en = {
         endsBeforeStart: "It ends before it starts.",
         untilBeforeStart: "The repeat ends before the first date.",
       },
-      planRequired: "This group isn't on a paid plan, so it can't take new group events.",
+      planRequired: "Group events aren't available in this group, so new ones can't be added.",
     },
     scope: {
       changeTitle: (title: string) => `Change “${title}”`,
@@ -1295,8 +1296,7 @@ export const en = {
       YOU: "You",
     },
     lapsed: (organization: string) =>
-      `${organization} is no longer on Enterprise. Profiles stay readable here, and nothing new can be added.`,
-    lapsedAdmin: "Plans are managed on the web.",
+      `The directory at ${organization} is read-only now. Profiles stay readable here, and nothing new can be added.`,
     offline: "Can't reach the server. The directory is read live and isn't kept on this phone.",
     retry: "Retry",
     noMatch: "No one matches",
@@ -1321,7 +1321,7 @@ export const en = {
       selfNotice: (organization: string) =>
         `This is your profile at ${organization}${organization.endsWith(".") ? "" : "."} You change it on the web.`,
       selfNoticeLapsed: (organization: string) =>
-        `${organization}'s plan no longer includes the directory. On the web you can still clear your details.`,
+        `The directory at ${organization} is read-only now. On the web you can still clear your details.`,
       editOnWeb: "Edit on the web",
       jobTitle: "Job title",
       reportsTo: "Reports to",
@@ -1386,6 +1386,7 @@ export const en = {
     comingSoon: (screen: string) => `${screen} lands here.`,
     halfDay: "Half day",
     fullDay: "Full day",
+    notAvailable: "This isn't available in your organization.",
   },
 };
 

@@ -525,9 +525,9 @@ export const cs: Dictionary = {
       shown: "Zobrazeno",
       notShown: "Nezobrazeno",
       noPaidGroup:
-        "Žádná z vašich skupin nemá placený tarif, takže narozeniny zatím není kde sdílet. Ve svém kalendáři je uvidíte i tak.",
+        "Sdílení narozenin zatím není dostupné v žádné z vašich skupin. Ve svém kalendáři je uvidíte i tak.",
       lapsed:
-        "Vaše skupiny už nemají tarif Pro ani Enterprise. Sdílení můžete vypnout, ale znovu ho zapnete jen se skupinou na placeném tarifu.",
+        "Sdílení narozenin už ve vašich skupinách není dostupné. Sdílení můžete vypnout, ale zatím ho znovu nezapnete.",
       cancel: "Zrušit",
       save: "Uložit",
       dateField: "Datum narozenin",
@@ -756,7 +756,8 @@ export const cs: Dictionary = {
     fullHint: "Smažte některý, abyste mohli přiložit další.",
     slotsUsed: (used: number, max: number) => `${used} z ${max}`,
     visibilityNotice: "Přiložené soubory vidí schvalovatelé a manažeři skupiny.",
-    paidPlanOnly: "Přílohy vyžadují placený tarif. Už nahrané soubory zůstávají dostupné.",
+    paidPlanOnly:
+      "Přílohy v této skupině nejsou k dispozici. Už nahrané soubory zůstávají dostupné.",
     sourceTitle: "Přiložit soubor",
     takePhoto: "Vyfotit",
     choosePhoto: "Vybrat fotku",
@@ -841,7 +842,7 @@ export const cs: Dictionary = {
       `Některé dny v tomto rozsahu jsou již rezervované: ${days}. Vyberte prosím jiná data.`,
     conflictGeneric: "Některé dny v tomto rozsahu jsou již rezervované. Vyberte prosím jiná data.",
     createFailed: "Nepodařilo se vytvořit žádost.",
-    readOnlyGroup: "Tato skupina je na vašem tarifu jen pro čtení.",
+    readOnlyGroup: "Tato skupina je teď jen pro čtení.",
     memberLimitReached: (max: number) => `Skupina dosáhla limitu ${max} členů.`,
     submitted: "Žádost odeslána",
     uploadingFiles: "Soubory se nahrávají. Okno se zavře, jakmile budou zkontrolovány.",
@@ -1300,7 +1301,7 @@ export const cs: Dictionary = {
         untilBeforeStart: "Opakování končí před prvním dnem.",
       },
       planRequired:
-        "Tato skupina nemá placený tarif, takže do ní nové skupinové události přidat nejde.",
+        "Skupinové události v této skupině nejsou k dispozici, takže nové přidat nejde.",
     },
     scope: {
       changeTitle: (title: string) => `Změnit „${title}“`,
@@ -1355,8 +1356,7 @@ export const cs: Dictionary = {
       YOU: "Vy",
     },
     lapsed: (organization: string) =>
-      `${organization} už nemá Enterprise. Profily tu zůstávají ke čtení, nic nového nelze přidat.`,
-    lapsedAdmin: "Tarify se spravují na webu.",
+      `Adresář ${organization} je teď jen pro čtení. Profily tu zůstávají ke čtení, nic nového nelze přidat.`,
     offline: "Nelze se spojit se serverem. Adresář se načítá živě a v telefonu se neukládá.",
     retry: "Zkusit znovu",
     noMatch: "Nikdo neodpovídá",
@@ -1381,7 +1381,7 @@ export const cs: Dictionary = {
       selfNotice: (organization: string) =>
         `Toto je váš profil v ${organization}${organization.endsWith(".") ? "" : "."} Upravujete ho na webu.`,
       selfNoticeLapsed: (organization: string) =>
-        `Tarif ${organization} už adresář nezahrnuje. Na webu můžete své údaje stále vymazat.`,
+        `Adresář ${organization} je teď jen pro čtení. Na webu můžete své údaje stále vymazat.`,
       editOnWeb: "Upravit na webu",
       jobTitle: "Pracovní pozice",
       reportsTo: "Nadřízený",
@@ -1446,5 +1446,6 @@ export const cs: Dictionary = {
     comingSoon: (screen: string) => `Tady bude: ${screen}.`,
     halfDay: "Půlden",
     fullDay: "Celý den",
+    notAvailable: "Tohle ve vaší organizaci není k dispozici.",
   },
 };

@@ -180,7 +180,7 @@ describe("Settings", () => {
     await renderLoaded();
 
     expect(await screen.findByTestId("settings-birthday-notice")).toHaveTextContent(
-      /None of your groups is on a paid plan/
+      /Birthday sharing isn't available in any of your groups yet/
     );
     expect(screen.getByTestId("settings-birthday")).toHaveTextContent(/14 March/);
   });

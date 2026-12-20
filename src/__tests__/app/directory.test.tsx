@@ -417,14 +417,13 @@ describe("Directory screen", () => {
     const banner = await screen.findByTestId("directory-lapsed");
     expect(
       within(banner).getByText(
-        "Acme s.r.o. is no longer on Enterprise. Profiles stay readable here, and nothing new can be added."
+        "The directory at Acme s.r.o. is read-only now. Profiles stay readable here, and nothing new can be added."
       )
     ).toBeOnTheScreen();
-    expect(within(banner).queryByText("Plans are managed on the web.")).toBeNull();
     expect(await screen.findByTestId("directory-row-e-eva")).toBeOnTheScreen();
   });
 
-  it("tells an org admin of a lapsed organization that plans are managed on the web", async () => {
+  it("names no plan and points nowhere for an org admin of a lapsed organization", async () => {
     answer("/api/directory/organizations", {
       status: 200,
       body: [{ ...ACME, writable: false, role: "ORGANIZATION_ADMIN" }],
@@ -433,7 +432,7 @@ describe("Directory screen", () => {
     await renderDirectory();
 
     const banner = await screen.findByTestId("directory-lapsed");
-    expect(within(banner).getByText("Plans are managed on the web.")).toBeOnTheScreen();
+    expect(banner).not.toHaveTextContent(/plan|web|Enterprise/i);
   });
 
   it("gives every pressable a testID and a label of its own", async () => {

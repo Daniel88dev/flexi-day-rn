@@ -244,12 +244,12 @@ describe("createVacation", () => {
   });
 
   it("returns a rejection with no message when the refusal carried none", async () => {
-    const { writes } = buildWrites([reply.statusWithBody(402, { errors: [] })]);
+    const { writes } = buildWrites([reply.statusWithBody(403, { errors: [] })]);
 
     expect(await writes.createVacation(DRAFT)).toEqual({
       ok: false,
       reason: "rejected",
-      status: 402,
+      status: 403,
       message: null,
     });
     expect(pending.list()).toEqual([]);
