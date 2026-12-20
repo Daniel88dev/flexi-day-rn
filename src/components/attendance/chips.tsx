@@ -7,7 +7,10 @@ import { useTranslation } from "@/i18n/use-translation";
 import { formatSignedMinutes } from "@/lib/attendance";
 import { cn } from "@/lib/cn";
 
-const FLAG_TEXT: Record<Exclude<Tone, "onPrimary" | "onFill" | "card">, string> = {
+const FLAG_TEXT: Record<
+  Exclude<Tone, "onPrimary" | "onFill" | "card" | "background" | "border">,
+  string
+> = {
   faint: "text-faint",
   muted: "text-muted-foreground",
   foreground: "text-foreground",

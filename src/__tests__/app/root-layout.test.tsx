@@ -10,8 +10,9 @@ jest.mock("expo-router", () => {
   const { Text } = jest.requireActual("react-native");
   const React = jest.requireActual("react");
   const { useRootRoute } = jest.requireActual("@/lib/session/root-route-context");
+  const { DarkTheme, DefaultTheme, ThemeProvider } = jest.requireActual("expo-router");
   const Stack = () => React.createElement(Text, null, `app:${useRootRoute()}`);
-  return { Stack };
+  return { Stack, DarkTheme, DefaultTheme, ThemeProvider };
 });
 
 jest.mock("react-native-gesture-handler", () => {

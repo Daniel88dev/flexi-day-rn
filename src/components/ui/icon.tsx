@@ -13,7 +13,9 @@ export type Tone =
   | "warm"
   | "review"
   | "onFill"
-  | "card";
+  | "card"
+  | "background"
+  | "border";
 
 const TONE_VAR: Record<Tone, string> = {
   faint: "--text-faint",
@@ -28,6 +30,8 @@ const TONE_VAR: Record<Tone, string> = {
   // Text on an ok or warm fill: the page background, as the prototype's disc and buttons use it.
   onFill: "--bg",
   card: "--card",
+  background: "--background",
+  border: "--border",
 };
 
 // Only used if the runtime hands back something other than a colour string.
@@ -44,6 +48,8 @@ const FALLBACK: Record<"light" | "dark", Record<Tone, string>> = {
     review: "#1e74b3",
     onFill: "#fbf8f3",
     card: "#fffdfa",
+    background: "#fbf8f3",
+    border: "#e6e2dc",
   },
   dark: {
     faint: "#7a7a81",
@@ -57,6 +63,8 @@ const FALLBACK: Record<"light" | "dark", Record<Tone, string>> = {
     review: "#72b3e8",
     onFill: "#121118",
     card: "#1b1a22",
+    background: "#121118",
+    border: "#2c2b34",
   },
 };
 
